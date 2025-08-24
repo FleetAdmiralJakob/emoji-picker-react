@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { usePickerConfig } from '../components/context/PickerConfigContext';
 import { useReactionsModeState } from '../components/context/PickerContext';
+import type { GetSpriteMeta } from '../components/emoji/BaseEmojiProps';
 import {
   EmojiClickData,
   EmojiStyle,
@@ -177,6 +178,16 @@ export function useGetEmojiUrlConfig(): (
 ) => string {
   const { getEmojiUrl } = usePickerConfig();
   return getEmojiUrl;
+}
+
+export function useGetSpriteMetaConfig(): GetSpriteMeta | undefined {
+  const { getSpriteMeta } = usePickerConfig();
+  return getSpriteMeta;
+}
+
+export function useUseSpriteSheetsConfig(): boolean {
+  const { useSpriteSheets } = usePickerConfig();
+  return useSpriteSheets;
 }
 
 function getDimension(dimensionConfig: PickerDimensions): PickerDimensions {

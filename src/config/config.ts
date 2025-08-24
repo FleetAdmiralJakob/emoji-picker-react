@@ -1,11 +1,9 @@
 import * as React from 'react';
 
 import { DEFAULT_REACTIONS } from '../components/Reactions/DEFAULT_REACTIONS';
-import { GetEmojiUrl } from '../components/emoji/BaseEmojiProps';
-import {
-  setCustomEmojis,
-  emojiUrlByUnified,
-} from '../dataUtils/emojiSelectors';
+import { type GetSpriteMeta, GetEmojiUrl } from '../components/emoji/BaseEmojiProps';
+import { setCustomEmojis, emojiUrlByUnified } from '../dataUtils/emojiSelectors';
+import { getSpriteMetaFromDatasource } from '../dataUtils/spriteMeta';
 import {
   EmojiClickData,
   EmojiStyle,
@@ -76,6 +74,9 @@ export function basePickerConfig(): PickerConfigInternal {
     emojiStyle: EmojiStyle.APPLE,
     emojiVersion: null,
     getEmojiUrl: emojiUrlByUnified,
+    // sprite config defaults (enabled)
+    useSpriteSheets: true,
+    getSpriteMeta: getSpriteMetaFromDatasource,
     height: 450,
     lazyLoadEmojis: false,
     previewConfig: {
@@ -117,6 +118,9 @@ export type PickerConfigInternal = {
   width: PickerDimensions;
   style: React.CSSProperties;
   getEmojiUrl: GetEmojiUrl;
+  // sprite options
+  useSpriteSheets: boolean;
+  getSpriteMeta?: GetSpriteMeta;
   searchDisabled: boolean;
   skinTonePickerLocation: SkinTonePickerLocation;
   unicodeToHide: Set<string>;

@@ -7,7 +7,9 @@ import {
   useEmojiStyleConfig,
   useReactionsConfig,
   useAllowExpandReactions,
-  useGetEmojiUrlConfig
+  useGetEmojiUrlConfig,
+  useUseSpriteSheetsConfig,
+  useGetSpriteMetaConfig
 } from '../../config/useConfig';
 import { DataEmoji } from '../../dataUtils/DataTypes';
 import { emojiByUnified } from '../../dataUtils/emojiSelectors';
@@ -26,6 +28,8 @@ export function Reactions() {
   const emojiStyle = useEmojiStyleConfig();
   const allowExpandReactions = useAllowExpandReactions();
   const getEmojiUrl = useGetEmojiUrlConfig();
+  const useSpriteSheets = useUseSpriteSheetsConfig();
+  const getSpriteMeta = useGetSpriteMetaConfig();
 
   if (!reactionsOpen) {
     return null;
@@ -46,6 +50,8 @@ export function Reactions() {
             className={cx(styles.emojiButton)}
             noBackground
             getEmojiUrl={getEmojiUrl}
+            useSpriteSheets={useSpriteSheets}
+            getSpriteMeta={getSpriteMeta}
           />
         </li>
       ))}

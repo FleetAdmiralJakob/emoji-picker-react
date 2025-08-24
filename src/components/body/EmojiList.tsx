@@ -13,7 +13,9 @@ import {
   useEmojiStyleConfig,
   useGetEmojiUrlConfig,
   useLazyLoadEmojisConfig,
-  useSkinTonesDisabledConfig
+  useSkinTonesDisabledConfig,
+  useUseSpriteSheetsConfig,
+  useGetSpriteMetaConfig
 } from '../../config/useConfig';
 import { emojisByCategory, emojiUnified } from '../../dataUtils/emojiSelectors';
 import { useIsEmojiDisallowed } from '../../hooks/useDisallowedEmojis';
@@ -71,6 +73,8 @@ function RenderCategory({
   const isEmojiDisallowed = useIsEmojiDisallowed();
   const getEmojiUrl = useGetEmojiUrlConfig();
   const showVariations = !useSkinTonesDisabledConfig();
+  const useSpriteSheets = useUseSpriteSheetsConfig();
+  const getSpriteMeta = useGetSpriteMetaConfig();
 
   // Small trick to defer the rendering of all emoji categories until the first category is visible
   // This way the user gets to actually see something and not wait for the whole picker to render.
@@ -110,6 +114,8 @@ function RenderCategory({
         emojiStyle={emojiStyle}
         lazyLoad={lazyLoadEmojis}
         getEmojiUrl={getEmojiUrl}
+        useSpriteSheets={useSpriteSheets}
+        getSpriteMeta={getSpriteMeta}
       />
     );
   });

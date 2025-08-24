@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { EmojiStyle } from '../../types/exposedTypes';
+import { getSpriteMetaFromDatasource } from '../../dataUtils/spriteMeta';
 
 import { GetEmojiUrl } from './BaseEmojiProps';
 import { ViewOnlyEmoji } from './ViewOnlyEmoji';
@@ -24,6 +25,8 @@ export function ExportedEmoji({
     return null;
   }
 
+  const useSpriteSheets = emojiStyle !== EmojiStyle.NATIVE;
+
   return (
     <ViewOnlyEmoji
       unified={unified}
@@ -31,6 +34,9 @@ export function ExportedEmoji({
       emojiStyle={emojiStyle}
       lazyLoad={lazyLoad}
       getEmojiUrl={emojiUrl ? () => emojiUrl : getEmojiUrl}
+      // Prefer sprites when possible
+      useSpriteSheets={useSpriteSheets}
+      getSpriteMeta={getSpriteMetaFromDatasource}
     />
   );
 }

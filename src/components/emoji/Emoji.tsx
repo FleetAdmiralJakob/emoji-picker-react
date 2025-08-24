@@ -29,7 +29,9 @@ export function ClickableEmoji({
   lazyLoad,
   getEmojiUrl,
   className,
-  noBackground = false
+  noBackground = false,
+  useSpriteSheets,
+  getSpriteMeta
 }: ClickableEmojiProps) {
   const hasVariations = emojiHasVariations(emoji);
 
@@ -51,6 +53,8 @@ export function ClickableEmoji({
         lazyLoad={lazyLoad}
         getEmojiUrl={getEmojiUrl}
         className={className}
+        useSpriteSheets={useSpriteSheets}
+        getSpriteMeta={getSpriteMeta}
       />
     </ClickableEmojiButton>
   );

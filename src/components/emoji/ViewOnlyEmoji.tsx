@@ -12,7 +12,9 @@ import { useEmojisThatFailedToLoadState } from '../context/PickerContext';
 import { BaseEmojiProps } from './BaseEmojiProps';
 import { EmojiImg } from './EmojiImg';
 import { NativeEmoji } from './NativeEmoji';
+import { EmojiSprite } from './emojiSprite';
 
+// eslint-disable-next-line complexity
 export function ViewOnlyEmoji({
   emoji,
   unified,
@@ -20,7 +22,9 @@ export function ViewOnlyEmoji({
   size,
   lazyLoad,
   getEmojiUrl = emojiUrlByUnified,
-  className
+  className,
+  useSpriteSheets,
+  getSpriteMeta
 }: BaseEmojiProps) {
   const [, setEmojisThatFailedToLoad] = useEmojisThatFailedToLoadState();
 
@@ -47,6 +51,21 @@ export function ViewOnlyEmoji({
         className={className}
       />
     );
+  }
+
+  // Sprites: when enabled and meta is available, use the sprite renderer
+  if (emojiStyle !== EmojiStyle.NATIVE && useSpriteSheets && getSpriteMeta) {
+    const meta = getSpriteMeta(unified, emojiStyle);
+    if (meta) {
+      return (
+        <EmojiSprite
+          ariaLabel={emojiName(emojiToRender)}
+          meta={meta}
+          size={size}
+          className={className}
+        />
+      );
+    }
   }
 
   return (

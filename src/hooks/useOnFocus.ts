@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { buttonFromTarget, emojiFromElement } from '../DomUtils/selectors';
 import { useBodyRef } from '../components/context/ElementRefContext';
-import { useEmojiStyleConfig, useGetEmojiUrlConfig } from '../config/useConfig';
+import { useEmojiStyleConfig, useGetEmojiUrlConfig, useUseSpriteSheetsConfig } from '../config/useConfig';
 import { emojiHasVariations } from '../dataUtils/emojiSelectors';
 import { EmojiStyle } from '../types/exposedTypes';
 
@@ -12,9 +12,15 @@ export function useOnFocus() {
   const BodyRef = useBodyRef();
   const emojiStyle = useEmojiStyleConfig();
   const getEmojiUrl = useGetEmojiUrlConfig();
+  const useSpriteSheets = useUseSpriteSheetsConfig();
 
   useEffect(() => {
     if (emojiStyle === EmojiStyle.NATIVE) {
+      return;
+    }
+
+    // Se si usano sprite, non fare preload delle PNG singole
+    if (useSpriteSheets) {
       return;
     }
 
@@ -43,5 +49,5 @@ export function useOnFocus() {
         preloadEmoji(getEmojiUrl, emoji, emojiStyle);
       }
     }
-  }, [BodyRef, emojiStyle, getEmojiUrl]);
+  }, [BodyRef, emojiStyle, getEmojiUrl, useSpriteSheets]);
 }

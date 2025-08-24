@@ -9,7 +9,9 @@ import {
 import {
   useEmojiStyleConfig,
   useGetEmojiUrlConfig,
-  usePreviewConfig
+  usePreviewConfig,
+  useUseSpriteSheetsConfig,
+  useGetSpriteMetaConfig
 } from '../../config/useConfig';
 import {
   emojiByUnified,
@@ -57,6 +59,8 @@ export function PreviewBody() {
   const emojiStyle = useEmojiStyleConfig();
   const [variationPickerEmoji] = useEmojiVariationPickerState();
   const getEmojiUrl = useGetEmojiUrlConfig();
+  const useSpriteSheets = useUseSpriteSheetsConfig();
+  const getSpriteMeta = useGetSpriteMetaConfig();
 
   useEmojiPreviewEvents(previewConfig.showPreview, setPreviewEmoji);
 
@@ -89,6 +93,8 @@ export function PreviewBody() {
               size={45}
               getEmojiUrl={getEmojiUrl}
               className={cx(styles.emoji)}
+              useSpriteSheets={useSpriteSheets}
+              getSpriteMeta={getSpriteMeta}
             />
           ) : defaultEmoji ? (
             <ViewOnlyEmoji
@@ -98,6 +104,8 @@ export function PreviewBody() {
               size={45}
               getEmojiUrl={getEmojiUrl}
               className={cx(styles.emoji)}
+              useSpriteSheets={useSpriteSheets}
+              getSpriteMeta={getSpriteMeta}
             />
           ) : null}
         </div>
